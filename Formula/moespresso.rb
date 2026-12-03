@@ -18,6 +18,12 @@ class Moespresso < Formula
       revision: "56bd418bdf15d98ede3379dd0e5383fed152dbad"
   license any_of: ["MIT", "Apache-2.0"]
 
+  bottle do
+    root_url "https://github.com/steadfastgaze/homebrew-tap/releases/download/moespresso-4.1.0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_tahoe: "7c0f3893691befbfc7a20e69ec3e5b70bbe4e285feec116cea449fdb97e38e91"
+  end
+
   depends_on "cargo-about" => :build
   depends_on "rust" => :build
   depends_on arch: :arm64
