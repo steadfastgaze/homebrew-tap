@@ -14,15 +14,9 @@ class Moespresso < Formula
   desc "Run large mixture-of-experts language models on Apple Silicon"
   homepage "https://github.com/steadfastgaze/MoEspresso"
   url "https://github.com/steadfastgaze/MoEspresso.git",
-      tag:      "v4.0.0",
-      revision: "0ae4bbd8599c550944dfbe16023e4618b9f8ccf2"
+      tag:      "v4.1.0",
+      revision: "56bd418bdf15d98ede3379dd0e5383fed152dbad"
   license any_of: ["MIT", "Apache-2.0"]
-
-  bottle do
-    root_url "https://github.com/steadfastgaze/homebrew-tap/releases/download/moespresso-4.0.0"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe: "550d2fcba13cac10b7a3bd2feeb6812338ea0891d592355a07a0e498e2374171"
-  end
 
   depends_on "cargo-about" => :build
   depends_on "rust" => :build

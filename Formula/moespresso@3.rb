@@ -257,7 +257,11 @@ class MoespressoAT3 < Formula
     end
     python_resources.each do |resource|
       resource.stage do
-        source = resource.url.end_with?(".whl") ? Pathname.pwd/resource.downloader.basename : Pathname.pwd
+        source = if resource.url.end_with?(".whl")
+          Pathname.pwd/resource.downloader.basename
+        else
+          Pathname.pwd
+        end
         venv.pip_install source, build_isolation: false
       end
     end
@@ -279,7 +283,11 @@ class MoespressoAT3 < Formula
   end
 
   test do
-    command = (bin/"moespresso").exist? ? "moespresso" : "moespresso-serve"
+    command = if (bin/"moespresso").exist?
+      "moespresso"
+    else
+      "moespresso-serve"
+    end
     assert_match "usage:", shell_output("#{bin}/#{command} --help")
     assert_predicate bin/"moespresso-serve", :executable?
     assert_predicate bin/"moespresso-generate", :executable?
